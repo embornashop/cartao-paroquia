@@ -1,0 +1,116 @@
+from pathlib import Path
+
+content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cartão Digital - Paróquia São Sebastião</title>
+<style>
+  :root{--bg1:#1e1e2f;--bg2:#2a2a40;--card:#ffffff14;--glass:#ffffff22;--accent:#d4af37}
+  body{margin:0;font-family:Poppins,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .wrap{max-width:960px;width:100%;display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+  .card{background:var(--card);backdrop-filter:blur(12px);padding:28px;border-radius:18px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+  .profile-pic{width:120px;height:120px;border-radius:10px;object-fit:cover;border:3px solid rgba(255,255,255,0.28);display:block;margin:0 auto 12px}
+  h1{font-size:20px;margin:6px 0 2px;text-align:center}
+  p.lead{margin:0 0 14px;text-align:center;opacity:0.85}
+  .btn{display:block;padding:12px;border-radius:10px;text-decoration:none;font-weight:600;margin:8px 0;color:#fff;text-align:center}
+  .whatsapp{background:#25D366}
+  .maps{background:#4285F4}
+  .instagram{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF,#515BD4)}
+  .site{background:#3cba54}
+  .youtube{background:#FF0000}
+  .email{background:#6c63ff}
+  .donate{background:#b5651d}
+  .small{font-size:13px;opacity:0.85;margin-top:6px;text-align:center}
+  /* right column */
+  .info{background:var(--glass);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);min-height:320px}
+  .section{margin-bottom:18px}
+  .section h3{margin:0 0 8px;font-size:16px}
+  .grid-qr{display:flex;gap:12px;flex-wrap:wrap}
+  .qr{background:#fff;padding:10px;border-radius:8px;color:#000;text-align:center;width:120px}
+  .qr img{width:100px;height:100px;display:block;margin:0 auto 8px;object-fit:contain}
+  ul{margin:8px 0 0;padding-left:18px}
+  .muted{opacity:0.85;font-size:14px}
+  footer{margin-top:12px;text-align:center;font-size:13px;opacity:0.8}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Cartão digital - Paróquia São Sebastião">
+      <img src="igreja.png" alt="Paróquia São Sebastião" class="profile-pic" />
+      <h1>Atendimento Virtual</h1>
+      <p class="lead">Paróquia São Sebastião · Campo Belo</p>
+
+      <a class="btn whatsapp" href="https://wa.me/5535992026230?text=Olá%20Paróquia!">💬 WhatsApp</a>
+      <a class="btn maps" href="https://www.google.com/maps/place/Igreja+Matriz+S%C3%A3o+Sebasti%C3%A3o/">📍 Como Chegar (Google Maps)</a>
+      <a class="btn instagram" href="https://instagram.com/paroquiasaosebastiao.cb">📸 Instagram</a>
+      <a class="btn site" href="https://SEU-USUARIO.github.io/cartao-paroquia/">🌐 Site Oficial</a>
+      <a class="btn youtube" href="#" aria-disabled="true">🎥 YouTube (em breve)</a>
+      <a class="btn email" href="mailto:secretaria@paroquiasaosebastiao.cb">📧 Email</a>
+      <a class="btn donate" href="#" aria-disabled="true">💸 Doações / Pix</a>
+
+      <p class="small">Quer adicionar ou alterar algo? Entre em contato pelo WhatsApp.</p>
+    </div>
+
+    <aside class="info" role="complementary">
+      <div class="section">
+        <h3>Horários de Missa</h3>
+        <ul class="muted">
+          <li>Domingo: 7h, 9h, 18h</li>
+          <li>Sábado: 19h (Vigília)</li>
+          <li>Semana: Terça, Quinta - 19h</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h3>Pastorais e Serviços</h3>
+        <ul class="muted">
+          <li>Pastoral da Saúde</li>
+          <li>Pastoral da Criança</li>
+          <li>Pastoral Familiar</li>
+          <li>Confissões (veja horários)</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h3>Contatos Rápidos</h3>
+        <p class="muted"><strong>Telefone (WhatsApp):</strong> +55 35 99202-6230</p>
+        <p class="muted"><strong>Endereço:</strong> Igreja Matriz São Sebastião, Campo Belo - MG</p>
+      </div>
+
+      <div class="section">
+        <h3>QR Codes</h3>
+        <div class="grid-qr">
+          <div class="qr">
+            <img src="qr_site.png" alt="QR site" />
+            <div><a href="qr_site.png" download>Baixar</a></div>
+            <div style="font-size:12px;margin-top:6px">Site</div>
+          </div>
+          <div class="qr">
+            <img src="qr_whatsapp.png" alt="QR whatsapp" />
+            <div><a href="qr_whatsapp.png" download>Baixar</a></div>
+            <div style="font-size:12px;margin-top:6px">WhatsApp</div>
+          </div>
+          <div class="qr">
+            <img src="qr_instagram.png" alt="QR instagram" />
+            <div><a href="qr_instagram.png" download>Baixar</a></div>
+            <div style="font-size:12px;margin-top:6px">Instagram</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div>© Paróquia São Sebastião · Campo Belo</div>
+        <div style="margin-top:6px">Siga: <a href="https://instagram.com/paroquiasaosebastiao.cb" style="color:inherit;text-decoration:underline">@paroquiasaosebastiao.cb</a></div>
+      </footer>
+    </aside>
+  </div>
+</body>
+</html>
+"""
+
+out_path = Path("/mnt/data/index_full.html")
+out_path.write_text(content, encoding="utf-8")
+str(out_path)
